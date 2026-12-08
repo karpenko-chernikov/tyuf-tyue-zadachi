@@ -97,6 +97,7 @@
         {% for t in all_tags %}
         <label class="tag-check">
           <input type="checkbox" name="tag_slugs" value="{{ t.slug }}" data-tag-slug="{{ t.slug }}"
+            data-has-metodkom="{{ '1' if t.has_metodkom else '0' }}"
             {% if t.slug in selected_tags %}checked{% endif %}>
           <span class="board-chip tag-{{ t.slug }}">{{ t.name }}</span>
         </label>
@@ -242,7 +243,24 @@ function isKapitankaChecked() {
   return !!(box && box.checked);
 }
 
+function allowsMetodkom() {
+  return [...document.querySelectorAll('input[name="tag_slugs"]:checked')]
+    .some((el) => el.dataset.hasMetodkom === '1');
+}
+
+function syncMetodkomOption() {
+  const opt = status.querySelector('option[value="metodkom"]');
+  if (!opt) return;
+  const ok = allowsMetodkom();
+  opt.disabled = !ok;
+  opt.hidden = !ok;
+  if (!ok && status.value === 'metodkom') {
+    status.value = 'formulirovka';
+  }
+}
+
 function syncFields() {
+  syncMetodkomOption();
   const isKk = isKapitankaChecked();
   const st = status.value;
   const showForm = st === 'formulirovka' || st === 'metodkom' || st === 'igraetsya';

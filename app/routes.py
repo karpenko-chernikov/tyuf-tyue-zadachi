@@ -1334,7 +1334,9 @@ def edit_task_page(
             task=task,
             parsed=None,
             pending_status=target,
-            status_labels=_available_statuses(allow_metodkom=task_allows_metodkom(task)),
+            # Всегда отдаём полный список; в форме JS прячет методкомиссию
+            # по data-has-metodkom у выбранных тегов.
+            status_labels=_available_statuses(allow_metodkom=True),
             status_hint=hint,
             cancel_url=cancel_url,
             task_files=task_files,

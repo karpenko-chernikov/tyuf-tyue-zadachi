@@ -49,6 +49,7 @@ _HASHTAG_RE = re.compile(r"#([^\s#.,;:]+)", re.UNICODE)
 
 _STATUSES_WITH_METODKOM = [
     Status.TG,
+    Status.VYBRANA,
     Status.FORMULIROVKA,
     Status.METODKOM,
     Status.IGRAETSYA,
@@ -58,6 +59,7 @@ _STATUSES_WITH_METODKOM = [
 
 _STATUSES_WITHOUT_METODKOM = [
     Status.TG,
+    Status.VYBRANA,
     Status.FORMULIROVKA,
     Status.IGRAETSYA,
     Status.OTKLONENA,

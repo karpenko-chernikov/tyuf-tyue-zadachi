@@ -3,6 +3,7 @@ from enum import Enum
 
 class Status(str, Enum):
     TG = "tg"
+    VYBRANA = "vybrana"
     FORMULIROVKA = "formulirovka"
     METODKOM = "metodkom"
     IGRAETSYA = "igraetsya"
@@ -13,6 +14,7 @@ class Status(str, Enum):
     def label(self) -> str:
         return {
             "tg": "Сообщение в Telegram",
+            "vybrana": "Предварительно выбрана на отправку",
             "formulirovka": "Формулировка перед отправкой",
             "metodkom": "Отправлена в методкомиссию",
             "igraetsya": "Играется в турнире",
@@ -24,6 +26,7 @@ class Status(str, Enum):
     def short(self) -> str:
         return {
             "tg": "В Telegram",
+            "vybrana": "На отправку",
             "formulirovka": "Формулировка",
             "metodkom": "Методкомиссия",
             "igraetsya": "Играется",

@@ -543,6 +543,7 @@ a:hover { text-decoration: underline; }
 /* Статусы */
 .status-pill { font-weight: 600; }
 .status-tg { background: #e0e7ef; color: #3a4d61; }
+.status-vybrana { background: #efe6d4; color: #6a5228; }
 .status-formulirovka { background: #dcefdc; color: #2f5f38; }
 .status-metodkom { background: #dce5f5; color: #334978; }
 .status-igraetsya { background: #d4efe5; color: #146347; }
