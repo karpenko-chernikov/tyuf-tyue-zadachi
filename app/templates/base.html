@@ -132,6 +132,21 @@
     const wrap = select.closest('[data-author-field]');
     if (wrap) window.syncAuthorField(wrap);
   });
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-file-delete]');
+    if (!btn) return;
+    const name = btn.getAttribute('data-file-name') || 'файл';
+    if (!confirm('Удалить файл «' + name + '»?')) return;
+    if (btn.closest('#comments')) {
+      sessionStorage.setItem('scroll:' + location.pathname, String(window.scrollY));
+    }
+    const f = document.createElement('form');
+    f.method = 'post';
+    f.action = btn.getAttribute('data-file-delete');
+    document.body.appendChild(f);
+    f.submit();
+  });
   </script>
 </body>
 </html>

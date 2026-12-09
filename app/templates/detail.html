@@ -213,7 +213,7 @@
   }
 
   document.querySelectorAll(
-    '.comment-form, .comment-delete, #comments .inline-form, #comments .file-chip form'
+    '.comment-form, .comment-delete'
   ).forEach((form) => {
     form.addEventListener('submit', () => {
       sessionStorage.setItem(key, String(window.scrollY));
